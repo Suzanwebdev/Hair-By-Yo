@@ -1,0 +1,61 @@
+.root {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.65s var(--ease-out);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.fadeUp {
+  transform: translate3d(0, 40px, 0);
+}
+
+.fadeUp.visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.fadeLeft {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.fadeLeft.visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.fadeRight {
+  transform: translate3d(36px, 0, 0);
+}
+
+.fadeRight.visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.scale {
+  transform: scale(0.94);
+}
+
+.scale.visible {
+  transform: scale(1);
+}
+
+.blur {
+  transform: translate3d(0, 28px, 0) scale(0.97);
+}
+
+.blur.visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,230 @@
+.hero {
+  padding: clamp(5.5rem, 10vw, 7.5rem) 0 var(--space-8);
+  border-bottom: 1px solid var(--color-line);
+  background: radial-gradient(
+      900px 420px at 15% 0%,
+      rgba(184, 149, 106, 0.16),
+      transparent 60%
+    ),
+    var(--color-bg);
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-8);
+  }
+}
+
+.kicker {
+  margin: 0 0 var(--space-3);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0 0 var(--space-4);
+  max-width: 16ch;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-ink-muted);
+  max-width: 52ch;
+}
+
+.heroFigure {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 90px var(--color-shadow-deep);
+  transform: rotate(1deg);
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.heroFigure:hover .heroImage {
+  transform: scale(1.05);
+}
+
+.section {
+  padding: var(--space-10) 0;
+}
+
+.split {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-8);
+  }
+
+  .sticky {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  margin: 0 0 var(--space-4);
+  max-width: 22ch;
+}
+
+.p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-ink-muted);
+  max-width: 58ch;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-accent-strong);
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-ink);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.figure {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 26px 80px var(--color-shadow-deep);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.figure:hover .image {
+  transform: scale(1.05);
+}
+
+.sectionMuted {
+  padding: var(--space-10) 0;
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-line);
+}
+
+.valuesTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  margin: 0 0 var(--space-6);
+  max-width: 22ch;
+}
+
+.values {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.valueCard {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  padding: var(--space-6);
+  box-shadow: 0 18px 46px var(--color-shadow);
+  min-height: 100%;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.valueCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 70px var(--color-shadow-deep);
+  border-color: color-mix(in srgb, var(--color-gold) 45%, var(--color-line));
+}
+
+.valueName {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin: 0 0 var(--space-3);
+}
+
+.valueCopy {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .image {
+    transition: none;
+  }
+
+  .heroFigure:hover .heroImage,
+  .figure:hover .image {
+    transform: none;
+  }
+
+  .link {
+    transition: none;
+  }
+
+  .link:hover {
+    transform: none;
+  }
+
+  .valueCard {
+    transition: none;
+  }
+
+  .valueCard:hover {
+    transform: none;
+  }
+}
